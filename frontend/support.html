@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Motory | Contact Us</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .contact-page {
+            min-height: 85vh;
+            padding: 65px 8%;
+            background: #111;
+            color: white;
+        }
+
+        .contact-hero {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .contact-hero h2 {
+            color: #d4af37;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .contact-hero p {
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .contact-card {
+            background: #1c1c1c;
+            border: 1px solid #444;
+            border-radius: 14px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .contact-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #292929;
+            border: 1px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .contact-icon i {
+            font-size: 35px;
+            color: #d4af37;
+        }
+
+        .contact-card:hover .contact-icon {
+            background: #d4af37;
+            transform: scale(1.08);
+        }
+
+        .contact-card:hover .contact-icon i {
+            color: #151515;
+        }
+
+        .contact-card h3 {
+            color: #d4af37;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: #ccc;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card .contact-button {
+            display: inline-block;
+            background: #d4af37 !important;
+            color: #151515 !important;
+            padding: 11px 25px;
+            border-radius: 6px;
+            text-decoration: none !important;
+            font-weight: bold;
+            font-size: 15px;
+            opacity: 1 !important;
+            visibility: visible !important;
+            border: 1px solid #d4af37;
+            transition: 0.3s ease;
+        }
+
+        .contact-card .contact-button:hover {
+            background: white !important;
+            color: #151515 !important;
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 650px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header></header>
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+
+            <h2>WE ARE HERE TO HELP</h2>
+
+            <p>
+                Have a question or need assistance?
+                Contact The Motory through one of our channels.
+            </p>
+
+        </section>
+
+        <section class="contact-grid">
+
+            <!-- Email Card -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <h3>Email Us</h3>
+
+                <p>
+                    Send us your questions and inquiries.
+                </p>
+
+                <a href="abeer.s.abukhoussa@gmail.com"
+                   class="contact-button">
+                    Send Email
+                </a>
+
+            </div>
+
+            <!-- WhatsApp Card -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+
+                <h3>WhatsApp</h3>
+
+                <p>
+                    Contact our team through WhatsApp.
+                </p>
+
+                <a href="https://wa.me/00972569823291"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-button">
+                    Chat With Us
+                </a>
+
+            </div>
+
+            <!-- Facebook Card -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+
+                <h3>Facebook</h3>
+
+                <p>
+                    Follow The Motory on Facebook.
+                </p>
+
+                <a href="https://www.facebook.com/themotory.demo"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-button">
+                    Visit Facebook
+                </a>
+
+            </div>
+
+            <!-- Instagram Card -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+
+                <h3>Instagram</h3>
+
+                <p>
+                    Follow The Motory on Instagram.
+                </p>
+
+                <a href="https://www.instagram.com/themotory.demo"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-button">
+                    Visit Instagram
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/navbar.js"></script>
+
+</body>
+</html>

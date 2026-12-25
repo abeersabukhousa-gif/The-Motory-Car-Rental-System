@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Motory | My Bookings</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .my-bookings-section {
+            min-height: 85vh;
+            background: #111;
+            color: white;
+            padding: 55px 8%;
+        }
+
+        .my-bookings-section h2 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .bookings-intro {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 35px;
+        }
+
+        #bookings-message {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        #bookings-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .booking-card {
+            display: flex;
+            gap: 25px;
+            background: #1c1c1c;
+            border: 1px solid #444;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+            transition: 0.3s ease;
+        }
+
+        .booking-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.12);
+        }
+
+        .booking-vehicle-image {
+            width: 300px;
+            min-width: 300px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #292929;
+        }
+
+        .booking-image-placeholder {
+            width: 300px;
+            min-width: 300px;
+            height: 220px;
+            border-radius: 10px;
+            background: #292929;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .booking-details {
+            flex: 1;
+        }
+
+        .booking-details h3 {
+            color: #d4af37;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .booking-details p {
+            color: #ddd;
+            margin-bottom: 11px;
+            line-height: 1.5;
+        }
+
+        .booking-details strong {
+            color: #d4af37;
+        }
+
+        .booking-status {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .cancel-button {
+            background: #d4af37;
+            color: #151515;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .cancel-button:hover {
+            background: white;
+        }
+
+        .cancel-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 700px) {
+            .booking-card {
+                flex-direction: column;
+            }
+
+            .booking-vehicle-image,
+            .booking-image-placeholder {
+                width: 100%;
+                min-width: 0;
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header></header>
+
+    <section class="my-bookings-section">
+
+        <h2>My Bookings</h2>
+
+        <p class="bookings-intro">
+            View and manage your reservations.
+        </p>
+
+        <div id="bookings-message"></div>
+
+        <div id="bookings-container">
+            <p>Loading your bookings...</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 The Motory. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/my-bookings.js"></script>
+
+</body>
+</html>

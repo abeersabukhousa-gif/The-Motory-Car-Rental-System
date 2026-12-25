@@ -1,0 +1,85 @@
+services:
+
+  discovery-server:
+    image: themotory/discovery-server:1.0
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  config-server:
+    image: themotory/config-server:1.0
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: native
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: "file:/config-repo"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery-server:8761/eureka/"
+    volumes:
+      - "./config-repo:/config-repo:ro"
+    depends_on:
+      - discovery-server
+    restart: unless-stopped
+
+  vehicle-service:
+    build:
+      context: ./vehicle-service/vehicle-service
+      dockerfile: Dockerfile
+    image: themotory/vehicle-service:1.0
+    container_name: vehicle-service
+    ports:
+      - "8080:8080"
+    env_file:
+      - "C:/Users/hp/Documents/TheMotory-Secrets/auth.env"
+    environment:
+      SPRING_CLOUD_CONFIG_URI: "http://config-server:8888"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery-server:8761/eureka/"
+    depends_on:
+      - config-server
+      - discovery-server
+    restart: on-failure
+
+  booking-service:
+    image: themotory/booking-service:1.0
+    container_name: booking-service
+    ports:
+      - "8081:8081"
+    env_file:
+      - "C:/Users/hp/Documents/TheMotory-Secrets/auth.env"
+    environment:
+      SPRING_CLOUD_CONFIG_URI: "http://config-server:8888"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery-server:8761/eureka/"
+    depends_on:
+      - config-server
+      - discovery-server
+    restart: on-failure
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    image: themotory/auth-service:1.0
+    container_name: auth-service
+    ports:
+      - "8083:8083"
+    env_file:
+      - "C:/Users/hp/Documents/TheMotory-Secrets/auth.env"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery-server:8761/eureka/"
+    depends_on:
+      - discovery-server
+    restart: on-failure
+
+  api-gateway:
+    image: themotory/api-gateway:1.0
+    container_name: api-gateway
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_CLOUD_CONFIG_URI: "http://config-server:8888"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://discovery-server:8761/eureka/"
+    depends_on:
+      - config-server
+      - discovery-server
+    restart: on-failure

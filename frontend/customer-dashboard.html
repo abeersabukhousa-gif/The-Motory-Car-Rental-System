@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Motory | Customer Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+
+    <header></header>
+
+    <main class="customer-dashboard">
+
+        <!-- Welcome Section -->
+        <section class="customer-welcome">
+
+            <span class="section-label">MY ACCOUNT</span>
+
+            <h1>
+                Welcome Back,
+                <span id="customer-name">Customer</span>
+            </h1>
+
+            <p>
+                Manage your account and keep track of your reservations.
+            </p>
+
+        </section>
+
+
+        <!-- Account Information -->
+        <section class="customer-account-card">
+
+            <h2>Account Information</h2>
+
+            <div class="customer-info-grid">
+
+                <div>
+                    <span>Full Name</span>
+                    <p id="customer-full-name">Loading...</p>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <p id="customer-email">Loading...</p>
+                </div>
+
+                <div>
+                    <span>Account Role</span>
+                    <p id="customer-role">Loading...</p>
+                </div>
+
+                <div>
+                    <span>Account ID</span>
+                    <p id="customer-id">Loading...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Booking Statistics -->
+        <section class="customer-bookings-overview">
+
+            <h2>My Booking Overview</h2>
+
+            <div class="customer-stats-grid">
+
+                <div class="customer-stat-card">
+                    <span>Total Bookings</span>
+                    <h3 id="customer-total-bookings">0</h3>
+                </div>
+
+                <div class="customer-stat-card">
+                    <span>Confirmed Bookings</span>
+                    <h3 id="customer-confirmed-bookings">0</h3>
+                </div>
+
+                <div class="customer-stat-card">
+                    <span>Cancelled Bookings</span>
+                    <h3 id="customer-cancelled-bookings">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Customer Bookings -->
+        <section class="customer-bookings-section">
+
+            <h2>My Recent Bookings</h2>
+
+            <p class="customer-bookings-description">
+                Here you can view your reservations and their current status.
+            </p>
+
+            <div id="customer-bookings-container">
+
+                <p>Loading your bookings...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="customer-quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="customer-actions-grid">
+
+                <a href="my-bookings.html" class="customer-action-card">
+
+                    <h3>My Bookings</h3>
+
+                    <p>
+                        View your reservations and manage your bookings.
+                    </p>
+
+                    <span>View Bookings →</span>
+
+                </a>
+
+
+                <a href="index.html#vehicles" class="customer-action-card">
+
+                    <h3>Explore Vehicles</h3>
+
+                    <p>
+                        Discover available vehicles for your next journey.
+                    </p>
+
+                    <span>Browse Cars →</span>
+
+                </a>
+
+
+                <a href="support.html" class="customer-action-card">
+
+                    <h3>Customer Support</h3>
+
+                    <p>
+                        Contact The Motory for assistance and inquiries.
+                    </p>
+
+                    <span>Get Support →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Messages -->
+        <p id="customer-dashboard-message"></p>
+
+    </main>
+
+
+    <footer class="main-footer">
+
+        <p>
+            &copy; 2026 THE MOTORY. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/navbar.js"></script>
+    <script src="js/customer-dashboard.js"></script>
+
+</body>
+</html>

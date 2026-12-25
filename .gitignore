@@ -1,0 +1,31 @@
+# Maven build files
+**/target/
+**/build/
+
+# Java
+*.class
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.nb-gradle/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Secrets and environment files
+.env
+.env.*
+*.secret
+jwt-secret.txt
+
+# Logs
+*.log
+
+# Local databases
+*.db
+*.mv.db
+# Generated Java packages
+*.jar

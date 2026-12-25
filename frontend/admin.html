@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Motory | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header></header>
+
+    <div class="admin-dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-brand">
+                <h2>THE MOTORY</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-sidebar-nav">
+
+                <button class="admin-tab-button active"
+                        data-section="dashboard-section">
+                    Dashboard
+                </button>
+
+                <button class="admin-tab-button"
+                        data-section="vehicles-section">
+                    Manage Vehicles
+                </button>
+
+                <button class="admin-tab-button"
+                        data-section="bookings-section">
+                    Manage Bookings
+                </button>
+
+                <button class="admin-tab-button"
+                        data-section="users-section">
+                    Manage Users
+                </button>
+
+                <button type="button"
+                        id="admin-logout"
+                        class="admin-logout-button">
+                    Logout
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main-content">
+
+            <section class="admin-welcome">
+
+                <span class="section-label">
+                    THE MOTORY MANAGEMENT
+                </span>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Welcome to the administration panel.
+                    Manage vehicles, bookings and users.
+                </p>
+
+                <p id="admin-global-message"></p>
+
+            </section>
+
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section"
+                     class="admin-panel active">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="admin-stats-grid">
+
+                    <div class="admin-stat-card">
+                        <span>Total Vehicles</span>
+                        <h3 id="total-vehicles">0</h3>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>Available Vehicles</span>
+                        <h3 id="available-vehicles">0</h3>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>Total Bookings</span>
+                        <h3 id="total-bookings">0</h3>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>Registered Users</span>
+                        <h3 id="total-users">0</h3>
+                    </div>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <h2>System Summary</h2>
+
+                    <p>
+                        Welcome to The Motory Admin Dashboard.
+                        Use the sidebar to manage the rental system.
+                    </p>
+
+                    <button type="button"
+                            id="refresh-dashboard">
+                        Refresh Dashboard
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Manage Vehicles Section -->
+            <section id="vehicles-section"
+                     class="admin-panel">
+
+                <h2>Manage Vehicles</h2>
+
+                <!-- Add Vehicle -->
+                <div class="admin-card">
+
+                    <h3>Add New Vehicle</h3>
+
+                    <form id="add-vehicle-form">
+
+                        <div class="form-group">
+
+                            <label for="brand">Brand</label>
+
+                            <input
+                                type="text"
+                                id="brand"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="model">Model</label>
+
+                            <input
+                                type="text"
+                                id="model"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="category">Category</label>
+
+                            <input
+                                type="text"
+                                id="category"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dailyPrice">Daily Price ($)</label>
+
+                            <input
+                                type="number"
+                                id="dailyPrice"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Main Vehicle Image -->
+                        <div class="form-group">
+
+                            <label for="vehicleImage">
+                                Main Vehicle Image
+                            </label>
+
+                            <input
+                                type="file"
+                                id="vehicleImage"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                            <img
+                                id="image-preview"
+                                src=""
+                                alt="Main Vehicle Image Preview"
+                                style="display:none;max-width:250px;width:100%;border-radius:10px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Second Vehicle Image -->
+                        <div class="form-group">
+
+                            <label for="vehicleImage2">
+                                Second Vehicle Image
+                            </label>
+
+                            <input
+                                type="file"
+                                id="vehicleImage2"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                            <img
+                                id="image-preview-2"
+                                src=""
+                                alt="Second Vehicle Image Preview"
+                                style="display:none;max-width:250px;width:100%;border-radius:10px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Third Vehicle Image -->
+                        <div class="form-group">
+
+                            <label for="vehicleImage3">
+                                Third Vehicle Image
+                            </label>
+
+                            <input
+                                type="file"
+                                id="vehicleImage3"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                            <img
+                                id="image-preview-3"
+                                src=""
+                                alt="Third Vehicle Image Preview"
+                                style="display:none;max-width:250px;width:100%;border-radius:10px;"
+                            >
+
+                        </div>
+
+
+                        <p class="form-help-text">
+                            Supported formats: JPG, PNG, WebP.
+                            Maximum size: 1 MB per image.
+                        </p>
+
+
+                        <button type="submit"
+                                id="add-vehicle-button">
+
+                            Add Vehicle
+
+                        </button>
+
+                        <p id="vehicle-message"></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Vehicle List -->
+                <div class="admin-card">
+
+                    <div class="admin-section-header">
+
+                        <h3>Vehicle Inventory</h3>
+
+                        <button
+                            type="button"
+                            id="refresh-vehicles">
+
+                            Refresh Vehicles
+
+                        </button>
+
+                    </div>
+
+                    <div id="admin-vehicles-container">
+                        Loading vehicles...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Manage Bookings Section -->
+            <section id="bookings-section"
+                     class="admin-panel">
+
+                <div class="admin-section-header">
+
+                    <h2>Manage Bookings</h2>
+
+                    <button
+                        type="button"
+                        id="refresh-bookings">
+
+                        Refresh Bookings
+
+                    </button>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div id="admin-bookings-container">
+                        Bookings will appear here.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Manage Users Section -->
+            <section id="users-section"
+                     class="admin-panel">
+
+                <div class="admin-section-header">
+
+                    <h2>Manage Users</h2>
+
+                    <button
+                        type="button"
+                        id="refresh-users">
+
+                        Refresh Users
+
+                    </button>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div id="admin-users-container">
+                        Users will appear here.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="js/navbar.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

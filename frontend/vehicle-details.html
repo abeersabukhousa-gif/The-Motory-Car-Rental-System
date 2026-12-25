@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Motory | Vehicle Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .vehicle-details-page {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .vehicle-details-heading {
+            color: #d4af37;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .vehicle-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .main-vehicle-image {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #222;
+        }
+
+        .secondary-vehicle-images {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .secondary-vehicle-images img {
+            width: 100%;
+            height: 202px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #222;
+        }
+
+        .vehicle-specifications {
+            background: #171717;
+            border: 1px solid #9b7b22;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .vehicle-specifications h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .vehicle-specifications-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .vehicle-specification {
+            padding: 15px;
+            background: #242424;
+            border-radius: 8px;
+        }
+
+        .vehicle-specification strong {
+            color: #d4af37;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .vehicle-details-price {
+            font-size: 25px;
+            color: #d4af37;
+            margin-top: 25px;
+        }
+
+        .vehicle-book-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 35px;
+            background: #d4af37;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .vehicle-book-button:hover {
+            background: #f0d36b;
+        }
+
+        .vehicle-details-message {
+            padding: 25px;
+            color: #d4af37;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+
+            .vehicle-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .main-vehicle-image {
+                height: 280px;
+            }
+
+            .secondary-vehicle-images img {
+                height: 150px;
+            }
+
+            .vehicle-specifications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header></header>
+
+    <main class="vehicle-details-page">
+
+        <div id="vehicle-details-message"
+             class="vehicle-details-message">
+            Loading vehicle details...
+        </div>
+
+        <div id="vehicle-details-content" style="display:none;">
+
+            <h1 id="vehicle-title"
+                class="vehicle-details-heading"></h1>
+
+            <section class="vehicle-gallery">
+
+                <img id="main-vehicle-image"
+                     class="main-vehicle-image"
+                     alt="Main vehicle image">
+
+                <div class="secondary-vehicle-images">
+
+                    <img id="second-vehicle-image"
+                         alt="Second vehicle image">
+
+                    <img id="third-vehicle-image"
+                         alt="Third vehicle image">
+
+                </div>
+
+            </section>
+
+            <section class="vehicle-specifications">
+
+                <h2>Vehicle Specifications</h2>
+
+                <div class="vehicle-specifications-grid">
+
+                    <div class="vehicle-specification">
+                        <strong>Brand</strong>
+                        <span id="vehicle-brand"></span>
+                    </div>
+
+                    <div class="vehicle-specification">
+                        <strong>Model</strong>
+                        <span id="vehicle-model"></span>
+                    </div>
+
+                    <div class="vehicle-specification">
+                        <strong>Category</strong>
+                        <span id="vehicle-category"></span>
+                    </div>
+
+                    <div class="vehicle-specification">
+                        <strong>Availability</strong>
+                        <span id="vehicle-status"></span>
+                    </div>
+
+                </div>
+
+                <p class="vehicle-details-price">
+                    Daily Price: $<span id="vehicle-price"></span>
+                </p>
+
+                <a id="book-vehicle-button"
+                   class="vehicle-book-button"
+                   href="#">
+
+                    Book Now
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/vehicle-details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Motory | Book a Car</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>THE MOTORY</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#vehicles">Vehicles</a>
+            <a href="my-bookings.html">My Bookings</a>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <h2>Book Your Car</h2>
+
+        <p>Complete the form below to reserve your vehicle.</p>
+
+        <div class="booking-form-container">
+
+            <form id="booking-form">
+
+                <label for="vehicleId">Vehicle ID</label>
+                <input
+                    type="number"
+                    id="vehicleId"
+                    readonly
+                    required
+                >
+
+                <label for="startDate">Start Date</label>
+                <input
+                    type="date"
+                    id="startDate"
+                    required
+                >
+
+                <label for="endDate">End Date</label>
+                <input
+                    type="date"
+                    id="endDate"
+                    required
+                >
+
+                <button type="submit">Confirm Booking</button>
+
+            </form>
+
+            <p id="booking-message"></p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 The Motory. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/booking.js"></script>
+    <script src="js/navbar.js"></script>
+
+</body>
+</html>
